@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id               String         @id @default(cuid())
+  name             String
+  email            String         @unique
+  password         String
+  role             String         @default("VOLUNTEER") // VOLUNTEER, NGO, ADMIN
+  latitude         Float?
+  longitude        Float?
+  educationLevel   String?
+  educationField   String?
+  reliabilityScore Int            @default(100)
+  createdAt        DateTime       @default(now())
+  
+  registrations    Registration[]
+  ngoCreated       NGO?
+}
+
+model NGO {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  verified    Boolean  @default(false)
+  latitude    Float
+  longitude   Float
+  createdById String   @unique
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+  
+  drives      Drive[]
+}
+
+model Drive {
+  id                      String         @id @default(cuid())
+  ngoId                   String
+  ngo                     NGO            @relation(fields: [ngoId], references: [id])
+  title                   String
+  description             String
+  location                String
+  latitude                Float
+  longitude               Float
+  eventDate               DateTime
+  volunteersNeeded        Int
+  cancellationDeadlineHrs Int            @default(24)
+  qrCode                  String         @unique
+  createdAt               DateTime       @default(now())
+  
+  registrations           Registration[]
+}
+
+model Registration {
+  id          String   @id @default(cuid())
+  driveId     String
+  drive       Drive    @relation(fields: [driveId], references: [id])
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  status      String   @default("REGISTERED") // REGISTERED, ATTENDED, NO_SHOW, CANCELLED
+  ngoFeedback String?  // POSITIVE, NEUTRAL, NEGATIVE
+  createdAt   DateTime @default(now())
+  
+  @@unique([driveId, userId])
+}
+
