@@ -55,6 +55,7 @@ export function DashboardSidebar({ role }: SidebarProps) {
     ]
 
     const links = role === 'VOLUNTEER' ? volunteerLinks : role === 'NGO' ? ngoLinks : adminLinks
+    const settingsHref = role === 'VOLUNTEER' ? '/dashboard/volunteer/settings' : role === 'NGO' ? '/dashboard/ngo/settings' : '/admin/settings'
 
     const handleLogout = async () => {
         await logout()
@@ -143,12 +144,18 @@ export function DashboardSidebar({ role }: SidebarProps) {
                     {/* Footer / Account */}
                     <div className="p-6 border-t border-gray-50 space-y-2">
                         <Link
-                            href="/dashboard/volunteer/profile"
-                            className="flex items-center gap-4 px-4 py-3 rounded-2xl font-bold text-sm text-gray-500 hover:text-gray-900 hover:bg-gray-50 transition-all"
+                            href={settingsHref}
+                            className={`
+                                flex items-center gap-4 px-4 py-3 rounded-2xl font-bold text-sm transition-all
+                                ${pathname === settingsHref
+                                    ? 'bg-gray-900 text-white shadow-xl shadow-gray-200'
+                                    : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'}
+                            `}
                         >
                             <Settings className="h-5 w-5" />
                             Settings
                         </Link>
+
                         <button
                             onClick={handleLogout}
                             className="w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-bold text-sm text-red-500 hover:bg-red-50 transition-all group"

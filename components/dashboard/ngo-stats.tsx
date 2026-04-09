@@ -8,13 +8,15 @@ interface NGOStatsProps {
     activeEvents: number
     totalAttendance: number
     totalEvents: number
+    totalImpactHours: number
 }
 
 export function NGOStats({
     totalVolunteers,
     activeEvents,
     totalAttendance,
-    totalEvents
+    totalEvents,
+    totalImpactHours
 }: NGOStatsProps) {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -39,8 +41,8 @@ export function NGOStats({
                 trend={{ value: 8, isPositive: true }}
             />
             <StatCard
-                title="Total History"
-                value={totalEvents}
+                title="Impact Hours"
+                value={totalImpactHours}
                 icon={TrendingUp}
                 color="orange"
             />

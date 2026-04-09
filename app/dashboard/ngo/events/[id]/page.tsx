@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { getSession } from '@/lib/session'
 import QRCode from 'qrcode'
+import { VerifyButton } from '@/components/dashboard/verify-button'
 
 export default async function NGOEventDetailPage({ params }: { params: { id: string } }) {
     const session = await getSession()
@@ -172,14 +173,20 @@ export default async function NGOEventDetailPage({ params }: { params: { id: str
                                                 </td>
                                                 <td className="px-8 py-6">
                                                     <span className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border ${reg.status === 'ATTENDED'
-                                                            ? 'bg-green-50 text-green-600 border-green-100'
-                                                            : 'bg-blue-50 text-blue-600 border-blue-100'
+                                                        ? 'bg-green-50 text-green-600 border-green-100'
+                                                        : 'bg-blue-50 text-blue-600 border-blue-100'
                                                         }`}>
                                                         {reg.status}
                                                     </span>
                                                 </td>
                                                 <td className="px-8 py-6 text-right">
-                                                    <button className="text-xs font-black text-gray-300 hover:text-gray-900 transition-colors uppercase tracking-widest">Feedback</button>
+                                                    <div className="flex items-center justify-end gap-3">
+                                                        <VerifyButton
+                                                            registrationId={reg.id}
+                                                            initialStatus={reg.status}
+                                                        />
+                                                        <button className="text-[10px] font-black text-gray-300 hover:text-gray-900 transition-colors uppercase tracking-widest">Feedback</button>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         ))

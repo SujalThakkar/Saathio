@@ -1,5 +1,5 @@
 import { NGOStats } from '@/components/dashboard/ngo-stats'
-import { Users, Calendar, Award, TrendingUp, Plus, ArrowRight, Activity, MapPin } from 'lucide-react'
+import { Users, Calendar, TrendingUp, Plus, ArrowRight, Activity, MapPin } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { formatDateTime } from '@/lib/date'
 import Link from 'next/link'
@@ -46,7 +46,7 @@ export default async function NGODashboard() {
                     <Activity className="h-10 w-10 text-red-500" />
                 </div>
                 <h2 className="text-3xl font-black text-gray-900 mb-2">Organization data missing</h2>
-                <p className="text-gray-500 font-bold mb-8 max-w-sm">We couldn't find your NGO profile. Please contact support or complete your registration.</p>
+                <p className="text-gray-500 font-bold mb-8 max-w-sm">We couldn&apos;t find your NGO profile. Please contact support or complete your registration.</p>
                 <Link href="/help" className="px-8 py-4 bg-gray-900 text-white rounded-2xl font-black text-sm">Contact Support</Link>
             </div>
         )
@@ -62,6 +62,10 @@ export default async function NGODashboard() {
     ).size
     const totalAttendance = ngo.drives.reduce(
         (sum, d) => sum + d.registrations.filter(r => r.status === 'ATTENDED').length,
+        0
+    )
+    const totalImpactHours = ngo.drives.reduce(
+        (sum, d) => sum + (d.registrations.filter(r => r.status === 'ATTENDED').length * ((d as any).durationHours || 0)),
         0
     )
 
@@ -108,6 +112,7 @@ export default async function NGODashboard() {
                 activeEvents={activeEvents}
                 totalAttendance={totalAttendance}
                 totalEvents={totalEvents}
+                totalImpactHours={totalImpactHours}
             />
 
             {/* Main Content Grid */}

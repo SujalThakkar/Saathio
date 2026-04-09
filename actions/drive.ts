@@ -87,6 +87,7 @@ export async function createDrive(formData: FormData) {
   const location = formData.get('location') as string
   const dateStr = formData.get('eventDate') as string
   const volunteersNeeded = parseInt(formData.get('volunteersNeeded') as string)
+  const durationHours = parseFloat(formData.get('durationHours') as string) || 0
   const deadline = parseInt(formData.get('cancellationDeadlineHrs') as string)
 
   try {
@@ -105,6 +106,7 @@ export async function createDrive(formData: FormData) {
         longitude: 77.2090,
         eventDate: new Date(dateStr),
         volunteersNeeded,
+        durationHours,
         cancellationDeadlineHrs: deadline,
         qrCode: qrString
       },
@@ -151,7 +153,7 @@ export async function cancelRegistration(registrationId: string) {
 
     revalidatePath('/dashboard/volunteer')
     return { success: true }
-  } catch (e) {
+  } catch {
     return { success: false }
   }
 }

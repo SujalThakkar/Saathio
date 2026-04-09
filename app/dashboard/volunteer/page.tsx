@@ -42,7 +42,7 @@ export default async function VolunteerDashboard() {
                     <Heart className="h-10 w-10 text-red-500" />
                 </div>
                 <h2 className="text-3xl font-black text-gray-900 mb-2">User identity lost</h2>
-                <p className="text-gray-500 font-bold mb-8 max-w-sm">We couldn't retrieve your volunteer profile. Try logging in again.</p>
+                <p className="text-gray-500 font-bold mb-8 max-w-sm">We couldn&apos;t retrieve your volunteer profile. Try logging in again.</p>
                 <Link href="/login" className="px-8 py-4 bg-gray-900 text-white rounded-2xl font-black text-sm">Return to Login</Link>
             </div>
         )
@@ -51,6 +51,10 @@ export default async function VolunteerDashboard() {
     // Calculate statistics
     const totalEvents = user.registrations.length
     const attendedEvents = user.registrations.filter(r => r.status === 'ATTENDED').length
+    const totalHours = user.registrations
+        .filter(r => r.status === 'ATTENDED')
+        .reduce((acc, r) => acc + ((r.drive as any).durationHours || 0), 0)
+
     const upcomingEventsCount = user.registrations.filter(
         r => r.status === 'REGISTERED' && new Date(r.drive.eventDate) > new Date()
     ).length
@@ -87,6 +91,7 @@ export default async function VolunteerDashboard() {
                 totalEvents={totalEvents}
                 attendedEvents={attendedEvents}
                 upcomingEventsCount={upcomingEventsCount}
+                totalHours={totalHours}
             />
 
             {/* Main Content Grid */}

@@ -170,6 +170,22 @@ export default function CreateEventPage() {
 
                                 <div className="pt-8 border-t border-gray-50">
                                     <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">
+                                        Mission Duration (Hrs)
+                                    </label>
+                                    <input
+                                        name="durationHours"
+                                        type="number"
+                                        step="0.5"
+                                        min="0"
+                                        required
+                                        defaultValue="2"
+                                        className="w-full px-6 py-4 rounded-2xl border border-gray-100 bg-gray-50/50 text-center font-black text-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-600 outline-none transition-all"
+                                    />
+                                    <p className="text-[10px] font-black text-gray-300 uppercase tracking-widest mt-4">Time commitment for heroes</p>
+                                </div>
+
+                                <div className="pt-8 border-t border-gray-50">
+                                    <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">
                                         Cancellation Fuse (Hrs)
                                     </label>
                                     <input

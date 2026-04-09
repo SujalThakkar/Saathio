@@ -53,6 +53,7 @@ model Drive {
   longitude               Float
   eventDate               DateTime
   volunteersNeeded        Int
+  durationHours           Float          @default(0)
   cancellationDeadlineHrs Int            @default(24)
   qrCode                  String         @unique
   createdAt               DateTime       @default(now())

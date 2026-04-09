@@ -8,13 +8,15 @@ interface VolunteerStatsProps {
     totalEvents: number
     attendedEvents: number
     upcomingEventsCount: number
+    totalHours: number
 }
 
 export function VolunteerStats({
     reliabilityScore,
     totalEvents,
     attendedEvents,
-    upcomingEventsCount
+    upcomingEventsCount,
+    totalHours
 }: VolunteerStatsProps) {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -38,8 +40,8 @@ export function VolunteerStats({
                 color="green"
             />
             <StatCard
-                title="Next Up"
-                value={upcomingEventsCount}
+                title="Total Hours"
+                value={totalHours}
                 icon={Clock}
                 color="orange"
             />
